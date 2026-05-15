@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniCalc Pro - The Ultimate Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="animated-bg"></div>
+
+    <!-- Header -->
+    <header class="app-header glass">
+        <div class="logo">
+            <i class="fa-solid fa-layer-group pulse"></i>
+            <span data-i18n="app_title">OmniCalc Pro</span>
+        </div>
+        <div class="header-controls">
+            <div class="custom-select">
+                <select id="langSwitcher">
+                    <option value="en">🇬🇧 English</option>
+                    <option value="ka">🇬🇪 ქართული</option>
+                    <option value="ru">🇷🇺 Русский</option>
+                </select>
+            </div>
+            <button id="themeToggle" class="icon-btn theme-btn"><i class="fa-solid fa-sun"></i></button>
+            <button id="menuToggle" class="icon-btn mobile-menu"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass" id="sidebar">
+            <div class="search-box glass-inner">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" id="calcSearch" data-i18n-placeholder="search" placeholder="Search...">
+            </div>
+            <nav class="calc-nav" id="calcNav">
+                <button class="nav-btn active" data-target="basic"><i class="fa-solid fa-calculator"></i> <span data-i18n="c_basic">Basic Calc</span></button>
+                <button class="nav-btn" data-target="scientific"><i class="fa-solid fa-flask"></i> <span data-i18n="c_sci">Scientific</span></button>
+                <button class="nav-btn" data-target="bmi"><i class="fa-solid fa-child-reaching"></i> <span data-i18n="c_bmi">BMI</span></button>
+                <button class="nav-btn" data-target="age"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="c_age">Age Calc</span></button>
+                <button class="nav-btn" data-target="discount"><i class="fa-solid fa-tags"></i> <span data-i18n="c_disc">Discount</span></button>
+                <button class="nav-btn" data-target="tip"><i class="fa-solid fa-coins"></i> <span data-i18n="c_tip">Tip Calc</span></button>
+                <button class="nav-btn" data-target="percentage"><i class="fa-solid fa-percent"></i> <span data-i18n="c_perc">Percentage</span></button>
+                <button class="nav-btn" data-target="temperature"><i class="fa-solid fa-temperature-half"></i> <span data-i18n="c_temp">Temperature</span></button>
+                <button class="nav-btn" data-target="length"><i class="fa-solid fa-ruler"></i> <span data-i18n="c_len">Length</span></button>
+                <button class="nav-btn" data-target="weight"><i class="fa-solid fa-weight-hanging"></i> <span data-i18n="c_weight">Weight</span></button>
+                <button class="nav-btn" data-target="loan"><i class="fa-solid fa-building-columns"></i> <span data-i18n="c_loan">Loan / EMI</span></button>
+                <button class="nav-btn" data-target="date"><i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="c_date">Date Diff</span></button>
+                <button class="nav-btn" data-target="base"><i class="fa-solid fa-code"></i> <span data-i18n="c_base">Bin/Hex</span></button>
+                <button class="nav-btn" data-target="password"><i class="fa-solid fa-key"></i> <span data-i18n="c_pass">Password Gen</span></button>
+                <button class="nav-btn" data-target="random"><i class="fa-solid fa-dice"></i> <span data-i18n="c_rand">Random Num</span></button>
+                <button class="nav-btn" data-target="word"><i class="fa-solid fa-file-word"></i> <span data-i18n="c_word">Word Count</span></button>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <div class="calculators-wrapper">
+                
+                <!-- 1. Basic Calculator -->
+                <section id="basic" class="calc-section active glass-panel fade-in">
+                    <h2 data-i18n="c_basic">Basic Calculator</h2>
+                    <div class="calculator base-calc">
+                        <div class="display glass-inner">
+                            <div class="history" id="basic-history"></div>
+                            <div class="result" id="basic-result">0</div>
+                        </div>
+                        <div class="keypad">
+                            <button class="btn fn" onclick="clearBasic()">AC</button>
+                            <button class="btn fn" onclick="deleteBasic()">DEL</button>
+                            <button class="btn fn" onclick="appendBasic('%')">%</button>
+                            <button class="btn op" onclick="appendBasic('/')">÷</button>
+                            
+                            <button class="btn num" onclick="appendBasic('7')">7</button>
+                            <button class="btn num" onclick="appendBasic('8')">8</button>
+                            <button class="btn num" onclick="appendBasic('9')">9</button>
+                            <button class="btn op" onclick="appendBasic('*')">×</button>
+                            
+                            <button class="btn num" onclick="appendBasic('4')">4</button>
+                            <button class="btn num" onclick="appendBasic('5')">5</button>
+                            <button class="btn num" onclick="appendBasic('6')">6</button>
+                            <button class="btn op" onclick="appendBasic('-')">-</button>
+                            
+                            <button class="btn num" onclick="appendBasic('1')">1</button>
+                            <button class="btn num" onclick="appendBasic('2')">2</button>
+                            <button class="btn num" onclick="appendBasic('3')">3</button>
+                            <button class="btn op" onclick="appendBasic('+')">+</button>
+                            
+                            <button class="btn num" onclick="appendBasic('00')">00</button>
+                            <button class="btn num" onclick="appendBasic('0')">0</button>
+                            <button class="btn num" onclick="appendBasic('.')">.</button>
+                            <button class="btn primary" onclick="calculateBasic()">=</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. Scientific Calculator -->
+                <section id="scientific" class="calc-section glass-panel">
+                    <h2 data-i18n="c_sci">Scientific Calculator</h2>
+                    <div class="calculator sci-calc">
+                         <div class="display glass-inner">
+                            <div class="result" id="sci-result">0</div>
+                        </div>
+                        <div class="keypad sci-keypad">
+                            <button class="btn fn" onclick="sciFunc('sin')">sin</button>
+                            <button class="btn fn" onclick="sciFunc('cos')">cos</button>
+                            <button class="btn fn" onclick="sciFunc('tan')">tan</button>
+                            <button class="btn fn" onclick="sciFunc('log')">log</button>
+                            
+                            <button class="btn fn" onclick="sciFunc('sqrt')">√</button>
+                            <button class="btn fn" onclick="sciFunc('square')">x²</button>
+                            <button class="btn fn" onclick="sciFunc('pi')">π</button>
+                            <button class="btn fn" onclick="sciFunc('e')">e</button>
+                            
+                            <button class="btn num" onclick="appendSci('7')">7</button>
+                            <button class="btn num" onclick="appendSci('8')">8</button>
+                            <button class="btn num" onclick="appendSci('9')">9</button>
+                            <button class="btn op" onclick="appendSci('/')">÷</button>
+                            
+                            <button class="btn num" onclick="appendSci('4')">4</button>
+                            <button class="btn num" onclick="appendSci('5')">5</button>
+                            <button class="btn num" onclick="appendSci('6')">6</button>
+                            <button class="btn op" onclick="appendSci('*')">×</button>
+                            
+                            <button class="btn num" onclick="appendSci('1')">1</button>
+                            <button class="btn num" onclick="appendSci('2')">2</button>
+                            <button class="btn num" onclick="appendSci('3')">3</button>
+                            <button class="btn op" onclick="appendSci('-')">-</button>
+                            
+                            <button class="btn fn" onclick="clearSci()">AC</button>
+                            <button class="btn num" onclick="appendSci('0')">0</button>
+                            <button class="btn num" onclick="appendSci('.')">.</button>
+                            <button class="btn op" onclick="appendSci('+')">+</button>
+                            
+                            <button class="btn primary btn-full" onclick="calculateSci()">=</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. BMI Calculator -->
+                <section id="bmi" class="calc-section glass-panel">
+                    <h2 data-i18n="c_bmi">BMI Calculator</h2>
+                    <div class="custom-calc">
+                        <div class="input-group">
+                            <label data-i18n="weight">Weight (kg)</label>
+                            <input type="number" id="bmi-w" class="glass-inner" placeholder="70">
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="height">Height (cm)</label>
+                            <input type="number" id="bmi-h" class="glass-inner" placeholder="175">
+                        </div>
+                        <button class="btn primary btn-full" onclick="calcBMI()" data-i18n="calc_btn">Calculate</button>
+                        <div class="result-box glass-inner" id="bmi-res-box" style="display:none;">
+                            <h3 id="bmi-val" class="highlight-text">0.0</h3>
+                            <p id="bmi-status">-</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Age Calculator -->
+                <section id="age" class="calc-section glass-panel">
+                    <h2 data-i18n="c_age">Age Calculator</h2>
+                    <div class="custom-calc">
+                        <div class="input-group">
+                            <label data-i18n="dob">Date of Birth</label>
+                            <input type="date" id="age-dob" class="glass-inner">
+                        </div>
+                        <button class="btn primary btn-full" onclick="calcAge()" data-i18n="calc_btn">Calculate</button>
+                        <div class="result-box glass-inner" id="age-res-box" style="display:none;">
+                            <h3 id="age-val" class="highlight-text"></h3>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. Discount Calculator -->
+                <section id="discount" class="calc-section glass-panel">
+                    <h2 data-i18n="c_disc">Discount Calculator</h2>
+                    <div class="custom-calc">
+                        <div class="input-group">
+                            <label data-i18n="orig_price">Original Price</label>
+                            <input type="number" id="disc-price" class="glass-inner" placeholder="100">
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="disc_perc">Discount %</label>
+                            <input type="number" id="disc-perc" class="glass-inner" placeholder="20">
+                        </div>
+                        <button class="btn primary btn-full" onclick="calcDiscount()" data-i18n="calc_btn">Calculate</button>
+                        <div class="result-box glass-inner" id="disc-res-box" style="display:none;">
+                            <p data-i18n="saved">Saved:</p><h4 id="disc-saved" class="danger-text">0</h4>
+                            <p data-i18n="final_price">Final Price:</p><h3 id="disc-final" class="highlight-text">0</h3>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. Tip Calculator -->
+                <section id="tip" class="calc-section glass-panel">
+                    <h2 data-i18n="c_tip">Tip Calculator</h2>
+                    <div class="custom-calc">
+                        <div class="input-group">
+                            <label data-i18n="bill_amt">Bill Amount</label>
+                            <input type="number" id="tip-bill" class="glass-inner" placeholder="50">
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="tip_perc">Tip %</label>
+                            <input type="number" id="tip-perc" class="glass-inner" placeholder="15">
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="people">Number of People</label>
+                            <input type="number" id="tip-people" class="glass-inner" placeholder="1" value="1">
+                        </div>
+                        <button class="btn primary btn-full" onclick="calcTip()" data-i18n="calc_btn">Calculate</button>
+                        <div class="result-box glass-inner" id="tip-res-box" style="display:none;">
+                            <p data-i18n="tip_per_person">Tip / Person:</p><h4 id="tip-pp" class="highlight-text">0</h4>
+                            <p data-i18n="total_per_person">Total / Person:</p><h3 id="tip-total" class="success-text">0</h3>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. Percentage Calculator -->
+                <section id="percentage" class="calc-section glass-panel">
+                    <h2 data-i18n="c_perc">Percentage Calculator</h2>
+                    <div class="custom-calc">
+                        <div class="input-group">
+                            <label>What is <input type="number" id="perc-x" style="width:70px" class="glass-inner"> % of <input type="number" id="perc-y" style="width:100px" class="glass-inner">?</label>
+                        </div>
+                        <button class="btn primary btn-full" onclick="calcPerc()" data-i18n="calc_btn">Calculate</button>
+                        <div class="result-box glass-inner" id="perc-res-box" style="display:none;">
+                            <h3 id="perc-res" class="highlight-text">0</h3>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. Temperature Converter -->
+                <section id="temperature" class="calc-section glass-panel">
+                    <h2 data-i18n="c_temp">Temperature Converter</h2>
+                    <div class="custom-calc">
+                        <div class="input-group">
+                            <input type="number" id="temp-val" class="glass-inner" placeholder="0">
+                            <select id="temp-from" class="glass-inner mt-2">
+                                <option value="C">Celsius</option>
+                                <option value="F">Fahrenheit</option>
+                                <option value="K">Kelvin</option>
+                            </select>
+                        </div>
+                        <i class="fa-solid fa-arrow-down" style="text-align:center; display:block; margin:10px; color:var(--primary);"></i>
+                        <div class="input-group">
+                            <select id="temp-to" class="glass-inner mb-2">
+                                <option value="F">Fahrenheit</option>
+                                <option value="C">Celsius</option>
+                                <option value="K">Kelvin</option>
+                            </select>
+                            <input type="text" id="temp-res" class="glass-inner" readonly>
+                        </div>
+                        <button class="btn primary btn-full" onclick="convertTemp()" data-i18n="convert_btn">Convert</button>
+                    </div>
+                </section>
+
+                <!-- 9. Length Converter -->
+                <section id="length" class="calc-section glass-panel">
+                    <h2 data-i18n="c_len">Length Converter</h2>
+                    <div class="custom-calc">
+                        <div class="input-group">
+                            <input type="number" id="len-val" class="glass-inner" placeholder="1">
+                            <select id="len-from" class="glass-inner mt-2">
+                                <option value="m">Meters</option>
+                                <option value="km">Kilometers</option>
+                                <option value="cm">Centimeters</option>
+                                <option value="mi">Miles</option>
+                                <option value="ft">Feet</option>
+                            </select>
+                        </div>
+                        <i class="fa-solid fa-arrow-down" style="text-align:center; display:block; margin:10px; color:var(--primary);"></i>
+                        <div class="input-group">
+                            <select id="len-to" class="glass-inner mb-2">
+                                <option value="km">Kilometers</option>
+                                <option value="m">Meters</option>
+                                <option value="cm">Centimeters</option>
+                                <option value="mi">Miles</option>
+                                <option value="ft">Feet</option>
+                            </select>
+                            <input type="text" id="len-res" class="glass-inner" readonly>
+                        </div>
+                        <button class="btn primary btn-full" onclick="convertLength()" data-i18n="convert_btn">Convert</button>
+                    </div>
+                </section>
+
+                <!-- 10. Weight Converter -->
+                <section id="weight" class="calc-section glass-panel">
+                    <h2 data-i18n="c_weight">Weight Converter</h2>
+                    <div class="custom-calc">
+                         <div class="input-group">
+                            <input type="number" id="wei-val" class="glass-inner" placeholder="1">
+                            <select id="wei-from" class="glass-inner mt-2">
+                                <option value="kg">Kilograms</option>
+                                <option value="g">Grams</option>
+                                <option value="lb">Pounds</option>
+                                <option value="oz">Ounces</option>
+                            </select>
+                        </div>
+                        <i class="fa-solid fa-arrow-down" style="text-align:center; display:block; margin:10px; color:var(--primary);"></i>
+                        <div class="input-group">
+                            <select id="wei-to" class="glass-inner mb-2">
+                                <option value="lb">Pounds</option>
+                                <option value="kg">Kilograms</option>
+                                <option value="g">Grams</option>
+                                <option value="oz">Ounces</option>
+                            </select>
+                            <input type="text" id="wei-res" class="glass-inner" readonly>
+                        </div>
+                        <button class="btn primary btn-full" onclick="convertWeight()" data-i18n="convert_btn">Convert</button>
+                    </div>
+                </section>
+
+                <!-- 11. Loan / EMI Calculator -->
+                <section id="loan" class="calc-section glass-panel">
+                    <h2 data-i18n="c_loan">Loan / EMI Calculator</h2>
+                    <div class="custom-calc">
+                        <div class="input-group">
+                            <label data-i18n="loan_amt">Loan Amount</label>
+                            <input type="number" id="loan-amt" class="glass-inner" placeholder="10000">
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="interest_rate">Interest Rate (%) yearly</label>
+                            <input type="number" id="loan-rate" class="glass-inner" placeholder="5">
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="loan_months">Months</label>
+                            <input type="number" id="loan-months" class="glass-inner" placeholder="12">
+                        </div>
+                        <button class="btn primary btn-full" onclick="calcEMI()" data-i18n="calc_btn">Calculate</button>
+                        <div class="result-box glass-inner" id="loan-res-box" style="display:none;">
+                            <p data-i18n="monthly_emi">Monthly EMI:</p><h3 id="loan-emi" class="highlight-text">0</h3>
+                            <p data-i18n="total_payment">Total Payment:</p><h4 id="loan-total">0</h4>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 12. Date Difference -->
+                <section id="date" class="calc-section glass-panel">
+                    <h2 data-i18n="c_date">Date Difference</h2>
+                    <div class="custom-calc">
+                        <div class="input-group">
+                            <label data-i18n="start_date">Start Date</label>
+                            <input type="date" id="date-start" class="glass-inner">
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="end_date">End Date</label>
+                            <input type="date" id="date-end" class="glass-inner">
+                        </div>
+                        <button class="btn primary btn-full" onclick="calcDateDiff()" data-i18n="calc_btn">Calculate</button>
+                        <div class="result-box glass-inner" id="date-res-box" style="display:none;">
+                            <h4 id="date-res" class="highlight-text"></h4>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 13. Bin/Hex/Dec Converter -->
+                <section id="base" class="calc-section glass-panel">
+                    <h2 data-i18n="c_base">Base Converter</h2>
+                    <div class="custom-calc">
+                        <div class="input-group">
+                            <label>Decimal</label>
+                            <input type="number" id="base-dec" class="glass-inner" onkeyup="convertBase('dec')">
+                        </div>
+                        <div class="input-group">
+                            <label>Binary</label>
+                            <input type="text" id="base-bin" class="glass-inner" onkeyup="convertBase('bin')">
+                        </div>
+                        <div class="input-group">
+                            <label>Hexadecimal</label>
+                            <input type="text" id="base-hex" class="glass-inner" onkeyup="convertBase('hex')">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 14. Password Generator -->
+                <section id="password" class="calc-section glass-panel">
+                    <h2 data-i18n="c_pass">Password Generator</h2>
+                    <div class="custom-calc">
+                        <div class="input-group">
+                            <label data-i18n="pass_len">Length (8-32)</label>
+                            <input type="number" id="pass-len" class="glass-inner" value="12" min="8" max="32">
+                        </div>
+                        <button class="btn primary btn-full" onclick="generatePass()" data-i18n="gen_btn">Generate</button>
+                        <div class="result-box glass-inner mt-2">
+                            <h3 id="pass-res" style="word-break: break-all; letter-spacing: 2px;" class="success-text">...</h3>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 15. Random Number -->
+                <section id="random" class="calc-section glass-panel">
+                    <h2 data-i18n="c_rand">Random Number</h2>
+                    <div class="custom-calc">
+                        <div class="input-group flex-row" style="display:flex; gap:10px;">
+                            <div style="flex:1">
+                                <label>Min</label>
+                                <input type="number" id="rand-min" class="glass-inner" value="1">
+                            </div>
+                            <div style="flex:1">
+                                <label>Max</label>
+                                <input type="number" id="rand-max" class="glass-inner" value="100">
+                            </div>
+                        </div>
+                        <button class="btn primary btn-full" onclick="generateRandom()" data-i18n="gen_btn">Generate</button>
+                        <div class="result-box glass-inner" id="rand-res-box" style="display:none;">
+                            <h1 id="rand-res" class="highlight-text" style="font-size: 3rem;">0</h1>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 16. Word/Char Counter -->
+                <section id="word" class="calc-section glass-panel">
+                    <h2 data-i18n="c_word">Word Counter</h2>
+                    <div class="custom-calc">
+                        <div class="input-group">
+                            <textarea id="word-text" class="glass-inner" rows="5" placeholder="Type or paste text here..." onkeyup="countWords()"></textarea>
+                        </div>
+                        <div class="result-box glass-inner" style="display:flex; justify-content:space-around;">
+                            <div><span data-i18n="words">Words</span>: <h3 id="wc-words" class="highlight-text">0</h3></div>
+                            <div><span data-i18n="chars">Chars</span>: <h3 id="wc-chars" class="success-text">0</h3></div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer glass">
+        <div class="footer-content">
+            <p>&copy; 2026 OmniCalc Pro. Created with 💻 and 🎨.</p>
+            <div class="socials">
+                <i class="fa-brands fa-github"></i>
+                <i class="fa-brands fa-discord"></i>
+                <i class="fa-brands fa-figma"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast glass">Message</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
